@@ -1,15 +1,18 @@
+'use client'
+import { useState } from 'react'
 export default function Contador() {
 
-  //Incrementa, Decrementa e dar Reset
-
-  const magia = <strong>HTML dentro de JavaScript!</strong>
-  const tecnologias = "React e Next.js"
+  const [contador, setContador] = useState(0)
 
   return (
-    <div className='bg-blue-300 p-3 m-3 rounded-xl'>
-      <p>Este é o meu componente MagiaDoJSX.</p>
-      <p>Um componente é uma função que retorna JSX - {magia}.</p>
-      <p>Os componentes são usados em {tecnologias}</p>
-    </div>
+    <>
+      <button
+        onClick={() => setContador(contador + 1)}
+      >
+        Incrementa
+      </button>
+      <button>Decrementar</button>
+      <button>Reset</button>
+    </>
   )
 }
