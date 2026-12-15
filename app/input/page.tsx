@@ -1,9 +1,8 @@
 import React from 'react'
-import Input from '../../components/Input/Input'
+import Input from "@/components/Input/Input"
 
-export default function InputPage() {
+export default function page() {
   return <>
-    <h2>Input</h2>
     <Input />
   </>
 }

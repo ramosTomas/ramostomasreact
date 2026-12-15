@@ -1,79 +1,63 @@
-"use client"
-
-import { Span } from 'next/dist/trace';
-import React, { useEffect, useState } from 'react'
+'use client'
+import React, { useState, useEffect } from 'react'
 
 export default function Contador() {
 
-  const [contagem, setContagem] = useState(0);
-  const [listaNumeros, setListaNumeros] = useState<number[]>([]);
+  const [contagem, setContagem] = useState<number>(0);
+  const [listaContagem, setListaContagem] = useState<number[]>([])
 
-  function limites() {
-    if (contagem > 10) {
-      setContagem(0);
+  function limiteValores() {
+    if (contagem <= 0 || contagem >= 10) {
+      setContagem(0)
     }
-    if (contagem < 0) {
-      setContagem(0);
-    }
-    return contagem;
+    return contagem
   }
 
-  function atualizar(novoValor: number) {
-    setListaNumeros((listaAnterior) => [...listaAnterior, novoValor]);
-  }
-
-  function alterar(novoValor: number) {
-    setContagem(novoValor)
-    atualizar(novoValor)
-  }
-
-  function atualizarCores() {
-    if (contagem < 3) {
-      return "text-red-500";
-    }
-    if (contagem < 7) {
-      return "text-yellow-500";
-    }
-    if (contagem <= 10) {
-      return "text-blue-500";
+  function coresLimites() {
+    if (contagem <= 3) {
+      return "text-red-500"
+    } else if (contagem <= 7) {
+      return "text-yellow-500"
+    } else {
+      return "text-green-500"
     }
   }
 
-  useEffect(() => {
-    const ultimoNumero = localStorage.getItem("contagem");
-    if (ultimoNumero) {
-      setContagem(parseInt(ultimoNumero));
-    }
-  }, []);
+  function atualizarLista(valor: number) {
+    if (valor < 0 || valor > 10) return
+    setContagem(valor)
+    setListaContagem((anterior) => [...anterior, valor])
+  }
 
   useEffect(() => {
-    if (contagem !== 0) {
-      localStorage.setItem("contagem", contagem.toString());
-    }
-  }, [contagem]);
+    const localContagem = localStorage.getItem("contagem")
+    if (localContagem)
+      setContagem(parseInt(localContagem))
+
+    const localListaContagem = localStorage.getItem("listaContagem") || "[]"
+    setListaContagem(JSON.parse(localListaContagem))
+  }, [])
 
   useEffect(() => {
-    const localListaNumeros = localStorage.getItem("listaNumeros") || "[]";
-    setListaNumeros(JSON.parse(localListaNumeros));
-  }, []);
+    if (contagem != 0)
+      localStorage.setItem("contagem", JSON.stringify(contagem))
 
-  useEffect(() => {
-    localStorage.setItem("listaNumeros", JSON.stringify(listaNumeros));
-  }, [listaNumeros]);
+    localStorage.setItem("listaContagem", JSON.stringify(listaContagem))
+  }, [contagem, listaContagem])
 
   return <>
-    <h2>A contagem está em: <div className={`${atualizarCores()}`}>{limites()}</div></h2>
-    <section className="flex flex-row justify-around mt-2.5">
-      <button onClick={() => alterar(contagem + 1)} className="bg-blue-500 text-white px-4 py-2 rounded">+</button>
-      <button onClick={() => alterar(contagem - 1)} className="bg-red-500 text-white px-4 py-2 rounded">-</button>
-      <button onClick={() => alterar(0)} className="bg-yellow-500 text-white px-4 py-2 rounded">Reset</button>
-    </section >
+    <h2>Contador: <div className={`inline ${coresLimites()}`}>{contagem}</div></h2>
+    <section className={"mt-2"}>
+      <button onClick={() => atualizarLista(contagem + 1)} className={"bg-blue-500 text-white p-2.5 rounded-md mr-1"}>+</button>
+      <button onClick={() => atualizarLista(contagem - 1)} className={"bg-red-500 text-white p-2.5 rounded-md mr-1"}>-</button>
+      <button onClick={() => atualizarLista(0)} className={"bg-yellow-500 text-white p-2.5 rounded-md"}>Reset</button>
+    </section>
 
-    <h3>Histórico guardado:</h3>
-    <ul>
-      {listaNumeros.map((numero, index) => (
+    <h2>Lista de Contagem:</h2>
+    <section>
+      <ul>{listaContagem.map((numero, index) => (
         <li key={index}>{numero}</li>
-      ))}
-    </ul>
+      ))}</ul>
+    </section>
   </>
 }

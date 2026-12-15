@@ -1,66 +1,47 @@
-"use client"
-import React, { useEffect, useState } from 'react'
+'use client'
+import React, { useState, useEffect } from 'react'
 
 export default function Input() {
 
-  const [input, setInput] = useState<string>("");
-  const [listaInputs, setListaInputs] = useState<string[]>([]);
-
-  const [inputTarefas, setInputTarefas] = useState<string>("");
-  const [listaTarefas, setListaTarefas] = useState<string[]>([]);
+  const [listaTexto, setListaTexto] = useState<string[]>([])
+  const [tarefa, setTarefa] = useState<string>("")
+  const [listaTarefas, setListaTarefas] = useState<string[]>([])
 
   useEffect(() => {
-    const localListaInputs = localStorage.getItem("listaInputs");
-    if (localListaInputs) {
-      setListaInputs(JSON.parse(localListaInputs));
-    }
-  }, []);
+    const localListaTexto = localStorage.getItem("listaTexto") || "[]"
+    setListaTexto(JSON.parse(localListaTexto))
+  }, [])
 
   useEffect(() => {
-    if (listaInputs.length > 0) {
-      localStorage.setItem("listaInputs", JSON.stringify(listaInputs));
-    }
-  }, [listaInputs]);
-
-  useEffect(() => {
-    const localListaTarefas = localStorage.getItem("listaTarefas");
-    if (localListaTarefas) {
-      setListaTarefas(JSON.parse(localListaTarefas));
-    }
-  }, []);
-
-  useEffect(() => {
-    if (listaTarefas.length > 0) {
-      localStorage.setItem("listaTarefas", JSON.stringify(listaTarefas));
-    }
-  }, [listaTarefas]);
+    localStorage.setItem("listaTexto", JSON.stringify(listaTexto))
+  }, [listaTexto])
 
   return <>
-    <input className="border-2 border-black rounded" type="text" value={input} onChange={(e) => setInput(e.target.value)} ></input>
-    <button onClick={() => setListaInputs([...listaInputs, input])}>Adicionar</button>
-    <h3>Histórico Inputs:</h3>
-    <ul>
-      {listaInputs.map((value, index) => (
-        <li key={index}>{value}</li>
-      ))}
-    </ul>
+    <h2>Input:</h2>
+    <input type="text" className={"border-2 border-blue-600 rounded-md mb-2"} onChange={(event) => setListaTexto((anterior) => [...anterior, event.target.value])}></input>
+    <h3>O que foi escrito:</h3>
+    <ul>{listaTexto.map((texto, index) => (
+      <li key={index}>{texto}</li>
+    ))}</ul>
 
-    <label className="block mt-5">
-      Tem duas opções:
-      <select>
-        <option value="tecnologias">Tecnologias</option>
-        <option value="categorias">Categorias</option>
-      </select>
-    </label>
+    <h2 className={"inline"}>Escolha:</h2>
+    <select>
+      <option value="tecnologias">Tecnologias</option>
+      <option value="categorias">Categorias</option>
+    </select>
 
-    <input className="mt-5 border-2 border-black rounded" type="text" value={inputTarefas}
-      onChange={(e) => setInputTarefas(e.target.value)} ></input>
-    <button onClick={() => setListaTarefas([...listaTarefas, inputTarefas])}>Adicionar</button>
+    <h2>Escreva uma Tarefa:</h2>
+    <input type="text" onChange={(event) => setTarefa(event.target.value)}></input>
+    <button onClick={() => setListaTarefas((anterior) => [...anterior, tarefa])}>Submit</button>
+
     <h3>Lista de Tarefas:</h3>
-    <ul>
-      {listaTarefas.map((value, index) => (
-        <li key={index}>{value}</li>
-      ))}
-    </ul>
+    <ul>{listaTarefas.map((info, index) => (
+      <li key={index}>
+        {info}
+        <button className={"ml-5 mr-2 bg-red-500 text-white rounded-md p-1"}
+          onClick={() => setListaTarefas((anterior) => anterior.filter((_, i) => i != index))}>Apagar</button>
+        <button className={" bg-yellow-700 text-white rounded-md p-1"}>Alterar</button>
+      </li>
+    ))}</ul>
   </>
 }
