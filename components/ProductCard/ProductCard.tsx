@@ -7,9 +7,11 @@ const URL_BASE = "https://deisishop.pw.deisi.ulusofona.pt"
 
 interface ProdutoCardProps {
   produto: Product
+  onAdicionar?: (produto: Product) => void
+  onRemover?: () => void
 }
 
-export default function ProdutoCard({ produto }: ProdutoCardProps) {
+export default function ProdutoCard({ produto, onAdicionar, onRemover }: ProdutoCardProps) {
   const router = useRouter()
 
   return (
@@ -30,6 +32,14 @@ export default function ProdutoCard({ produto }: ProdutoCardProps) {
       >
         +info
       </button>
+
+      {onAdicionar && (
+        <button onClick={() => onAdicionar(produto)}>Adicionar!</button>
+      )}
+
+      {onRemover && (
+        <button onClick={onRemover}>Remover</button>
+      )}
     </div>
   )
 }
