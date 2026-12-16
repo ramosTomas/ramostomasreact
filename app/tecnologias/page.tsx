@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import tecnologiasData from '@/app/data/tecnologias.json';
+import ContadorPersonalizado from '@/components/ContadorPersonalizado/ContadorPersonalizado';
 
 interface Tecnologia {
   title: string;
@@ -23,6 +24,7 @@ export default function Page() {
                 height={80}
               />
             </div>
+            <ContadorPersonalizado title={tecnologia.title} />
           </li>
         ))}
       </ul>
