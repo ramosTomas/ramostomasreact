@@ -1,12 +1,12 @@
 "use client"
 
 import useSWR from "swr"
-import { useParams, useRouter } from "next/navigation"
+import { useParams } from "next/navigation"
+import Link from "next/link"
 import { Product } from "@/models/interfaces"
 import ProdutoDetalhe from "@/components/ProdutoDetalhe/ProdutoDetalhe"
 
 export default function Page() {
-  const router = useRouter()
   const params = useParams<{ id: string }>()
   const id = params.id
 
@@ -23,12 +23,12 @@ export default function Page() {
 
   return (
     <main className="p-4">
-      <button
-        onClick={() => router.push("/produtos")}
-        className="bg-gray-500 text-white rounded-md px-4 py-2 mb-4"
+      <Link
+        href="/produtos"
+        className="inline-block bg-gray-500 text-white rounded-md px-4 py-2 mb-4"
       >
         Voltar à lista
-      </button>
+      </Link>
 
       <ProdutoDetalhe produto={produto} />
     </main>
