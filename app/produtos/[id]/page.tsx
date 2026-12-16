@@ -8,11 +8,12 @@ import ProdutoDetalhe from "@/components/ProdutoDetalhe/ProdutoDetalhe"
 export default function Page() {
   const router = useRouter()
   const params = useParams<{ id: string }>()
+  const id = params.id
 
   const fetcher = (url: string) => fetch(url).then((res) => res.json())
 
   const { data: produto, error, isLoading } = useSWR<Product, Error>(
-    "https://deisishop.pw.deisi.ulusofona.pt/products/" + params.id,
+    "https://deisishop.pw.deisi.ulusofona.pt/products/" + id,
     fetcher
   )
 
